@@ -1,52 +1,55 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
 
-    async function loadInclude(elementId, filePath) {
-        const element = document.getElementById(elementId);
+    // Determine the website root from the location of this script.
+    const scriptUrl = document.currentScript
+        ? document.currentScript.src
+        : new URL("js/includes.js", window.location.href).href;
 
-        if (!element) {
-            console.warn(`Element #${elementId} was not found.`);
+    const siteRoot = new URL("../", scriptUrl);
+
+    async function loadInclude(elementId, filePath) {
+        const container = document.getElementById(elementId);
+
+        if (!container) {
+            console.error(`Include container #${elementId} was not found.`);
             return;
         }
 
+        const fileUrl = new URL(filePath, siteRoot);
+
         try {
-            const response = await fetch(filePath);
+            const response = await fetch(fileUrl);
 
             if (!response.ok) {
-                throw new Error(`Failed to load ${filePath}: ${response.status}`);
+                throw new Error(
+                    `HTTP ${response.status}: ${response.statusText}`
+                );
             }
 
-            element.innerHTML = await response.text();
-
+            container.innerHTML = await response.text();
+            console.log(`${filePath} loaded successfully.`);
         } catch (error) {
-            console.error(error);
+            console.error(`Could not load ${filePath}:`, error);
         }
     }
 
     await Promise.all([
-        loadInclude("header", "/includes/header.html"),
-        loadInclude("footer", "/includes/footer.html")
+        loadInclude("header", "includes/header.html"),
+        loadInclude("footer", "includes/footer.html")
     ]);
 
-    // Highlight the current navigation link
+    // Set the active navigation link.
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
-    document.querySelectorAll("#header .navbar-nav .nav-link").forEach(link => {
+    document.querySelectorAll("#header .nav-link").forEach(link => {
         const linkPage = link.getAttribute("href")?.split("/").pop();
 
-        link.classList.toggle("active", linkPage === currentPage);
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        } else {
+            link.classList.remove("active");
+        }
     });
-
-    // Initialize WOW animations after loading the includes
-    if (typeof WOW !== "undefined") {
-        new WOW().init();
-    }
-
-    // Remove spinner after the page and includes have loaded
-    const spinner = document.getElementById("spinner");
-
-    if (spinner) {
-        spinner.classList.remove("show");
-    }
 
 });
