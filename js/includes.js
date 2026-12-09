@@ -39,6 +39,47 @@ document.addEventListener("DOMContentLoaded", async function () {
         loadInclude("footer", "includes/footer.html")
     ]);
 
+    function updatePageTitle() {
+        const headerContainer = document.getElementById("header");
+
+        if (!headerContainer) return;
+
+        const pageTitle = headerContainer.dataset.pageTitle || "Home";
+
+        const pageHeader = document.getElementById("inner-page-header");
+        
+        // Hide the entire page header on the homepage
+        if (pageTitle.toLowerCase() === "home") {
+            if (pageHeader) {
+                pageHeader.style.display = "none";
+            }
+            return;
+        }
+
+        // Show page header on all other pages
+        if (pageHeader) {
+            pageHeader.style.display = "";
+        }
+
+        const titleElement = document.getElementById("page-title");
+        const breadcrumbElement = document.getElementById("breadcrumb-title");
+
+        if (titleElement) {
+            titleElement.textContent = pageTitle;
+        }
+
+        if (breadcrumbElement) {
+            breadcrumbElement.textContent = pageTitle;
+        }
+    }
+
+    await Promise.all([
+    loadInclude("header", "includes/header.html"),
+    loadInclude("footer", "includes/footer.html")
+    ]);
+
+    updatePageTitle();
+
     // Set the active navigation link.
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
