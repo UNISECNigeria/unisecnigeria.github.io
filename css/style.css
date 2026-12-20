@@ -446,3 +446,17 @@
 .footer .copyright a:hover {
     color: var(--primary);
 }
+
+#vacancyPagination .page-link {
+    padding: 10px 16px;
+    font-weight: 600;
+}
+
+#vacancyPagination .page-item.disabled .page-link {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+#vacancyPageInfo {
+    font-size: 14px;
+}
