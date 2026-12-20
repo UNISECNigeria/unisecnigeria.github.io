@@ -1,400 +1,1155 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>UNISEC Nigeria</title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
+    <title>About Us | UNISEC Nigeria</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about UNISEC Nigeria, our mission, organisational structure and teams.">
 
     <!-- Favicon -->
-    <!-- <link href="img/favicon.ico" rel="icon"> -->
-    <link rel="apple-touch-icon" sizes="57x57" href="favicon/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="favicon/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="favicon/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="favicon/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="favicon/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="favicon/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="favicon/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="favicon/apple-icon-152x152.png">
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="favicon/android-icon-192x192.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
     <link rel="manifest" href="favicon/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="favicon/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#102d4d">
 
-    <!-- Google Web Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" rel="stylesheet"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Icon Font Stylesheet -->
+    <!-- Icon Fonts -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
+    <!-- Template CSS -->
     <link href="lib/animate/animate.min.css" rel="stylesheet">
     <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet">
+
+    <!-- UNISEC Nigeria Organisational Chart CSS -->
+    <style>
+        :root {
+            --unisec-navy: #102d4d;
+            --unisec-blue: #087eab;
+            --unisec-green: #23834b;
+            --unisec-light-blue: #eaf4f9;
+            --unisec-light-green: #edf7f0;
+            --unisec-text: #26384a;
+            --unisec-muted: #718096;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Saira', sans-serif;
+        }
+
+        /* About section */
+
+        .about-intro {
+            background: #fff;
+        }
+
+        .about-highlight {
+            background: #f1f6fa;
+            border-left: 5px solid var(--unisec-blue);
+            border-radius: 8px;
+            padding: 22px;
+        }
+
+        .about-highlight p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-pillar {
+            height: 100%;
+            padding: 22px;
+            border: 1px solid #e4eaf0;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .about-pillar i {
+            font-size: 28px;
+            color: var(--unisec-blue);
+            margin-bottom: 12px;
+        }
+
+        /* Organisational chart section */
+
+        .org-chart-section {
+            background: #f5f7fa;
+        }
+
+        .org-chart-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .org-chart-toolbar .form-control {
+            min-width: 220px;
+            flex: 1;
+            height: 44px;
+        }
+
+        .org-chart-toolbar .btn {
+            white-space: nowrap;
+        }
+
+        .org-chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            font-size: 12px;
+            color: #657386;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        /* Chart workspace */
+
+        .org-chart-workspace {
+            background-color: #f9fbfd;
+            background-image: radial-gradient(#cbd5df 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 1px solid #dce4ec;
+            border-radius: 12px;
+            padding: 35px 25px;
+            overflow: auto;
+            min-height: 620px;
+        }
+
+        .org-chart-inner {
+            min-width: 900px;
+            transform-origin: top center;
+        }
+
+        /* Organisation root */
+
+        .org-root {
+            width: 240px;
+            margin: 0 auto 55px;
+            position: relative;
+            text-align: center;
+            background: var(--unisec-navy);
+            color: white;
+            padding: 22px;
+            border-radius: 10px;
+            font-size: 19px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(16, 45, 77, .15);
+        }
+
+        .org-root small {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: #d6e5f0;
+            margin-top: 5px;
+        }
+
+        .org-root::after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 35px;
+            background: #aebdca;
+            left: 50%;
+            top: 100%;
+        }
+
+        /* Main branches */
+
+        .org-branches {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 25px;
+            position: relative;
+        }
+
+        .org-branches::before {
+            content: "";
+            position: absolute;
+            height: 2px;
+            background: #aebdca;
+            top: -21px;
+            left: 16.5%;
+            right: 16.5%;
+        }
+
+        .org-branch {
+            position: relative;
+            min-width: 0;
+        }
+
+        .org-branch::before {
+            content: "";
+            position: absolute;
+            height: 22px;
+            width: 2px;
+            background: #aebdca;
+            top: -21px;
+            left: 50%;
+        }
+
+        .org-branch-title {
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            padding: 17px 10px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            min-height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .org-branch-title.bot {
+            background: #174b78;
+        }
+
+        .org-branch-title.ec {
+            background: var(--unisec-blue);
+        }
+
+        .org-branch-title.ic {
+            background: var(--unisec-green);
+        }
+
+        /* Expandable cards */
+
+        .org-node {
+            background: white;
+            border: 1px solid #dce4ec;
+            border-left: 5px solid var(--unisec-blue);
+            border-radius: 8px;
+            margin-bottom: 13px;
+            box-shadow: 0 2px 5px rgba(20, 45, 70, .05);
+            overflow: hidden;
+        }
+
+        .org-node.bot-node {
+            border-left-color: #174b78;
+        }
+
+        .org-node.ic-node {
+            border-left-color: var(--unisec-green);
+        }
+
+        .org-node summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            color: var(--unisec-navy);
+            font-weight: 650;
+        }
+
+        .org-node summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .org-node summary::after {
+            content: "+";
+            font-size: 21px;
+            color: var(--unisec-blue);
+            flex-shrink: 0;
+        }
+
+        .org-node.bot-node summary::after {
+            color: #174b78;
+        }
+
+        .org-node.ic-node summary::after {
+            color: var(--unisec-green);
+        }
+
+        .org-node[open] > summary::after {
+            content: "−";
+        }
+
+        .org-node .node-content {
+            border-top: 1px solid #edf0f3;
+            padding: 12px 15px 15px;
+        }
+
+        .node-label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #8291a0;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .node-description {
+            color: var(--unisec-muted);
+            font-size: 12px;
+            margin: 4px 0 0;
+        }
+
+        .org-subnode {
+            background: var(--unisec-light-blue);
+            border: 1px solid #d9eaf3;
+            border-radius: 6px;
+            padding: 11px 12px;
+            margin-top: 8px;
+            color: #244a65;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .org-subnode.green {
+            background: var(--unisec-light-green);
+            border-color: #d6eadb;
+            color: #28643d;
+        }
+
+        .org-count {
+            display: inline-block;
+            background: #edf1f5;
+            color: #667788;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Teams directory */
+
+        .org-view {
+            display: none;
+        }
+
+        .org-view.active {
+            display: block;
+        }
+
+        .org-team-card {
+            background: white;
+            border: 1px solid #dce4ec;
+            border-left: 4px solid var(--unisec-blue);
+            padding: 17px;
+            border-radius: 8px;
+            height: 100%;
+            color: var(--unisec-navy);
+            font-size: 14px;
+            font-weight: 650;
+            box-shadow: 0 2px 5px rgba(20, 45, 70, .04);
+        }
+
+        .org-team-card.green {
+            border-left-color: var(--unisec-green);
+        }
+
+        .org-team-card small {
+            display: block;
+            color: var(--unisec-muted);
+            font-weight: 400;
+            margin-top: 6px;
+            font-size: 12px;
+        }
+
+        /* Chart controls */
+
+        .org-chart-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 12px;
+        }
+
+        .org-chart-controls button {
+            min-width: 42px;
+        }
+
+        .org-chart-message {
+            text-align: center;
+            color: var(--unisec-muted);
+            padding: 25px;
+            display: none;
+        }
+
+        .org-chart-toolbar .btn-primary {
+            background: var(--unisec-navy);
+            border-color: var(--unisec-navy);
+        }
+
+        .org-chart-toolbar .btn-outline-primary {
+            color: var(--unisec-navy);
+            border-color: var(--unisec-navy);
+        }
+
+        .org-chart-toolbar .btn-outline-primary:hover {
+            background: var(--unisec-navy);
+            color: white;
+        }
+
+        @media (max-width: 767px) {
+            .org-chart-workspace {
+                padding: 25px 15px;
+            }
+
+            .org-chart-toolbar {
+                align-items: stretch;
+            }
+
+            .org-chart-toolbar .form-control {
+                flex-basis: 100%;
+            }
+
+            .org-chart-legend {
+                flex-basis: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    
-    <!-- Spinner Start -->
+
+    <!-- Spinner -->
     <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
         <div class="spinner-grow text-primary" role="status"></div>
     </div>
-    <!-- Spinner End -->
-    
+
+    <!-- Shared Website Header -->
     <div id="header" data-page-title="About Us"></div>
 
 
-    <!-- About Start -->
-    <div class="container-xxl py-5">
+    <!-- About UNISEC Nigeria -->
+    <section class="container-xxl py-5 about-intro">
         <div class="container">
-            <div class="row g-5">
-                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="position-relative overflow-hidden h-100" style="min-height: 400px;">
-                        <img class="position-absolute w-100 h-100 pt-5 pe-5" src="img/about-1.jpg" alt="" style="object-fit: cover;">
-                        <img class="position-absolute top-0 end-0 bg-white ps-2 pb-2" src="img/about-2.jpg" alt="" style="width: 200px; height: 200px;">
+
+            <div class="row g-5 align-items-center">
+
+                <div class="col-lg-6">
+                    <div class="d-inline-block rounded-pill bg-secondary text-primary py-1 px-3 mb-3">
+                        About Us
                     </div>
+
+                    <h1 class="display-6 mb-4">
+                        Building Nigeria's Next Generation of Space Engineers
+                    </h1>
+
+                    <p class="mb-4">
+                        UNISEC Nigeria is a national chapter of the University
+                        Space Engineering Consortium (UNISEC), connecting
+                        students, educators, young professionals and institutions
+                        interested in space engineering and technology.
+                    </p>
+
+                    <p class="mb-4">
+                        We promote practical space technology education,
+                        collaboration and hands-on learning. Through projects,
+                        workshops, events and institutional partnerships, we
+                        aim to make space engineering more accessible to
+                        young people across Nigeria.
+                    </p>
+
+                    <div class="about-highlight mb-4">
+                        <p class="text-dark">
+                            Our long-term vision is to contribute to a Nigerian
+                            space ecosystem capable of independently designing,
+                            developing and operating its own satellites.
+                        </p>
+                    </div>
+
+                    <a href="https://unisec-global.org/" target="_blank" rel="noopener"
+                       class="btn btn-primary py-2 px-3 me-2">
+                        UNISEC Global
+                        <i class="fa fa-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="mailto:info@unisec-nigeria.org" class="btn btn-outline-primary py-2 px-3">
+                        Contact Us
+                        <i class="fa fa-arrow-right ms-2"></i>
+                    </a>
                 </div>
-                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="h-100">
-                        <div class="d-inline-block rounded-pill bg-secondary text-primary py-1 px-3 mb-3">About Us</div>
-                        <h1 class="display-6 mb-5">We Help Space Enthusiats Turn Into Space Professionals</h1>
-                        <div class="bg-light border-bottom border-5 border-primary rounded p-4 mb-4">
-                            <p class="text-dark mb-2">UNISEC Nigeria is a chapter of the University Space Engineering Consortium (UNISEC), committed to fostering space technology education and research within Nigeria. Our objective is to bridge the gap between academia and industry by providing students with real-world experience in space systems engineering.</p>
-                            <span class="text-primary">Dr. Essien Ewang, Point of Contact</span>
+
+                <div class="col-lg-6">
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <div class="about-pillar">
+                                <i class="bi bi-broadcast"></i>
+                                <h4>Ground Station Development</h4>
+                                <p class="mb-0">
+                                    Developing practical experience in satellite
+                                    tracking, ground station operations and
+                                    receiving satellite data.
+                                </p>
+                            </div>
                         </div>
-                        <p class="mb-5">Collaboration is at the heart of our mission. We work with universities, research institutions, government agencies, and industry partners to enhance space technology development and education in Nigeria.</p>
-                        <a class="btn btn-primary py-2 px-3 me-3" href="">
-                            Learn More
-                            <div class="d-inline-flex btn-sm-square bg-white text-primary rounded-circle ms-2">
-                                <i class="fa fa-arrow-right"></i>
+
+                        <div class="col-md-6">
+                            <div class="about-pillar">
+                                <i class="bi bi-mortarboard"></i>
+                                <h5>Space Engineering Education</h5>
+                                <p class="mb-0">
+                                    Creating learning opportunities in satellite
+                                    technology and space systems engineering.
+                                </p>
                             </div>
-                        </a>
-                        <a class="btn btn-outline-primary py-2 px-3" href="">
-                            Contact Us
-                            <div class="d-inline-flex btn-sm-square bg-primary text-white rounded-circle ms-2">
-                                <i class="fa fa-arrow-right"></i>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="about-pillar">
+                                <i class="bi bi-people"></i>
+                                <h5>National Collaboration</h5>
+                                <p class="mb-0">
+                                    Connecting universities, students,
+                                    professionals and industry partners.
+                                </p>
                             </div>
-                        </a>
+                        </div>
+
                     </div>
                 </div>
+
             </div>
         </div>
-    </div>
-    <!-- About End -->
+    </section>
 
 
-    <!-- Service Start -->
-    <div class="container-xxl py-5">
+    <!-- Our Focus -->
+    <section class="container-xxl py-5 bg-light">
         <div class="container">
-            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
-                <div class="d-inline-block rounded-pill bg-secondary text-primary py-1 px-3 mb-3">What We Do</div>
-                <h1 class="display-6 mb-5">Learn More What We Do And Get Involved</h1>
+
+            <div class="text-center mx-auto mb-5" style="max-width:650px;">
+                <div class="d-inline-block rounded-pill bg-secondary text-primary py-1 px-3 mb-3">
+                    Our Focus
+                </div>
+
+                <h2 class="display-6 mb-3">Growing the Nigerian Space Community</h2>
+
+                <p>
+                    We bring people together to learn, build, collaborate and
+                    develop practical capabilities in space technology.
+                </p>
             </div>
-            <div class="row g-4 justify-content-center">
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="service-item bg-white text-center h-100 p-4 p-xl-5">
-                        <img class="img-fluid mb-4" src="img/icon-1.png" alt="">
-                        <h4 class="mb-3">Child Education</h4>
-                        <p class="mb-4">Tempor ut dolore lorem kasd vero ipsum sit eirmod sit. Ipsum diam justo sed vero dolor duo.</p>
-                        <a class="btn btn-outline-primary px-3" href="">
-                            Learn More
-                            <div class="d-inline-flex btn-sm-square bg-primary text-white rounded-circle ms-2">
-                                <i class="fa fa-arrow-right"></i>
-                            </div>
-                        </a>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="about-pillar">
+                        <i class="bi bi-broadcast-pin"></i>
+                        <h5>Ground Stations</h5>
+                        <p class="mb-0">
+                            Building educational ground stations and developing
+                            satellite communication skills.
+                        </p>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                    <div class="service-item bg-white text-center h-100 p-4 p-xl-5">
-                        <img class="img-fluid mb-4" src="img/icon-2.png" alt="">
-                        <h4 class="mb-3">Medical Treatment</h4>
-                        <p class="mb-4">Tempor ut dolore lorem kasd vero ipsum sit eirmod sit. Ipsum diam justo sed vero dolor duo.</p>
-                        <a class="btn btn-outline-primary px-3" href="">
-                            Learn More
-                            <div class="d-inline-flex btn-sm-square bg-primary text-white rounded-circle ms-2">
-                                <i class="fa fa-arrow-right"></i>
-                            </div>
-                        </a>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="about-pillar">
+                        <i class="bi bi-wifi"></i>
+                        <h5>Amateur Radio</h5>
+                        <p class="mb-0">
+                            Introducing young people to amateur radio and
+                            satellite communication.
+                        </p>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="service-item bg-white text-center h-100 p-4 p-xl-5">
-                        <img class="img-fluid mb-4" src="img/icon-3.png" alt="">
-                        <h4 class="mb-3">Pure Drinking Water</h4>
-                        <p class="mb-4">Tempor ut dolore lorem kasd vero ipsum sit eirmod sit. Ipsum diam justo sed vero dolor duo.</p>
-                        <a class="btn btn-outline-primary px-3" href="">
-                            Learn More
-                            <div class="d-inline-flex btn-sm-square bg-primary text-white rounded-circle ms-2">
-                                <i class="fa fa-arrow-right"></i>
-                            </div>
-                        </a>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="about-pillar">
+                        <i class="bi bi-rocket-takeoff"></i>
+                        <h5>Satellite Technology</h5>
+                        <p class="mb-0">
+                            Promoting hands-on learning in small satellite
+                            development and CanSat activities.
+                        </p>
                     </div>
                 </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="about-pillar">
+                        <i class="bi bi-globe"></i>
+                        <h5>National Network</h5>
+                        <p class="mb-0">
+                            Connecting Nigerian institutions and individuals
+                            with the wider UNISEC community.
+                        </p>
+                    </div>
+                </div>
+
             </div>
         </div>
-    </div>
-    <!-- Service End -->
+    </section>
 
-<!-- Organisational Structure Start -->
-<div class="container-xxl py-5">
-    <div class="container">
 
-        <div class="text-center mx-auto mb-5 wow fadeInUp"
-             style="max-width: 650px;">
+    <!-- Organisational Chart -->
+    <section class="container-xxl py-5 org-chart-section">
+        <div class="container">
 
-            <div class="d-inline-block rounded-pill bg-secondary text-primary py-1 px-3 mb-3">
-                Our Organisation
+            <div class="text-center mx-auto mb-4" style="max-width:650px;">
+
+                <div class="d-inline-block rounded-pill bg-secondary text-primary py-1 px-3 mb-3">
+                    Our Organisation
+                </div>
+
+                <h2 class="display-6 mb-3">Organisational Chart</h2>
+
+                <p>
+                    Explore the leadership structure, teams and institutional
+                    network that make up UNISEC Nigeria.
+                </p>
+
             </div>
 
-            <h1 class="display-6 mb-3">Organisational Structure</h1>
 
-            <p>
-                UNISEC Nigeria is organised through a Board of Trustees,
-                an Executive Council and Institutional Coordination network.
-                Explore the structure below to learn about the different
-                roles and teams.
-            </p>
+            <!-- Chart Toolbar -->
+            <div class="org-chart-toolbar">
+
+                <div class="btn-group" role="group" aria-label="Organisation views">
+
+                    <button class="btn btn-primary" id="chartViewBtn" type="button">
+                        <i class="bi bi-diagram-3 me-1"></i>
+                        Chart
+                    </button>
+
+                    <button class="btn btn-outline-primary" id="teamsViewBtn" type="button">
+                        <i class="bi bi-people me-1"></i>
+                        Teams
+                    </button>
+
+                </div>
+
+                <input type="search"
+                       id="orgSearch"
+                       class="form-control"
+                       placeholder="Search a role or team..."
+                       aria-label="Search organisation">
+
+                <div class="org-chart-legend">
+
+                    <span class="legend-item">
+                        <span class="legend-dot" style="background:#174b78"></span>
+                        Board of Trustees
+                    </span>
+
+                    <span class="legend-item">
+                        <span class="legend-dot" style="background:#087eab"></span>
+                        Executive Council
+                    </span>
+
+                    <span class="legend-item">
+                        <span class="legend-dot" style="background:#23834b"></span>
+                        Institutional Coordination
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Chart View -->
+            <div id="chartView" class="org-view active">
+
+                <div class="org-chart-workspace" id="orgWorkspace">
+
+                    <div class="org-chart-inner" id="orgChartInner">
+
+                        <!-- Root Organisation -->
+                        <div class="org-root">
+                            <i class="bi bi-globe2 me-2"></i>
+                            UNISEC NIGERIA
+                            <small>Organisational Structure</small>
+                        </div>
+
+
+                        <div class="org-branches">
+
+
+                            <!-- BOARD OF TRUSTEES -->
+                            <div class="org-branch">
+
+                                <div class="org-branch-title bot">
+                                    Board of Trustees (BOT)
+                                </div>
+
+                                <details class="org-node bot-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Leadership</span>
+                                            Chairperson
+                                        </span>
+                                    </summary>
+                                    <div class="node-content">
+                                        <p class="node-description">
+                                            Board leadership.
+                                        </p>
+                                    </div>
+                                </details>
+
+                                <details class="org-node bot-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Leadership</span>
+                                            Co-Chairperson
+                                        </span>
+                                    </summary>
+                                    <div class="node-content">
+                                        <p class="node-description">
+                                            Supports the Chairperson.
+                                        </p>
+                                    </div>
+                                </details>
+
+                                <details class="org-node bot-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Administration</span>
+                                            Secretary
+                                        </span>
+                                    </summary>
+                                    <div class="node-content">
+                                        <p class="node-description">
+                                            Board secretariat.
+                                        </p>
+                                    </div>
+                                </details>
+
+                                <details class="org-node bot-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Finance</span>
+                                            Treasurer
+                                        </span>
+                                    </summary>
+                                    <div class="node-content">
+                                        <p class="node-description">
+                                            Board financial oversight.
+                                        </p>
+                                    </div>
+                                </details>
+
+                                <details class="org-node bot-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Legal</span>
+                                            General Counsel
+                                        </span>
+                                    </summary>
+                                    <div class="node-content">
+                                        <p class="node-description">
+                                            Legal guidance and counsel.
+                                        </p>
+                                    </div>
+                                </details>
+
+                            </div>
+
+
+                            <!-- EXECUTIVE COUNCIL -->
+                            <div class="org-branch">
+
+                                <div class="org-branch-title ec">
+                                    Executive Council (EC)
+                                </div>
+
+                                <details class="org-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Executive Leadership</span>
+                                            Chair
+                                        </span>
+                                    </summary>
+                                    <div class="node-content">
+                                        <p class="node-description">
+                                            Executive Council leadership.
+                                        </p>
+                                    </div>
+                                </details>
+
+                                <details class="org-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Executive Leadership</span>
+                                            Co-Chair
+                                        </span>
+                                    </summary>
+                                    <div class="node-content">
+                                        <p class="node-description">
+                                            Supports the Chair.
+                                        </p>
+                                    </div>
+                                </details>
+
+
+                                <!-- PROJECTS COORDINATOR -->
+                                <details class="org-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Projects</span>
+                                            Projects Coordinator
+                                        </span>
+                                        <span class="org-count">3 teams</span>
+                                    </summary>
+
+                                    <div class="node-content">
+                                        <div class="org-subnode">
+                                            Ground Station Team
+                                        </div>
+
+                                        <div class="org-subnode">
+                                            Small Satellite Development Team
+                                        </div>
+
+                                        <div class="org-subnode">
+                                            CanSat Team
+                                        </div>
+                                    </div>
+                                </details>
+
+
+                                <!-- EVENTS MANAGER -->
+                                <details class="org-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Events</span>
+                                            Events Manager
+                                        </span>
+                                        <span class="org-count">2 roles</span>
+                                    </summary>
+
+                                    <div class="node-content">
+                                        <div class="org-subnode">
+                                            Online Event Coordinator
+                                        </div>
+
+                                        <div class="org-subnode">
+                                            Local Event Coordinator
+                                        </div>
+                                    </div>
+                                </details>
+
+
+                                <!-- COMMUNICATIONS OFFICER -->
+                                <details class="org-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Communications</span>
+                                            Communications Officer
+                                        </span>
+                                        <span class="org-count">3 roles</span>
+                                    </summary>
+
+                                    <div class="node-content">
+                                        <div class="org-subnode">
+                                            Social Media Manager
+                                        </div>
+
+                                        <div class="org-subnode">
+                                            Graphics Designer
+                                        </div>
+
+                                        <div class="org-subnode">
+                                            Website Maintainer
+                                        </div>
+                                    </div>
+                                </details>
+
+
+                                <!-- FINANCE OFFICER -->
+                                <details class="org-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Finance</span>
+                                            Finance Officer
+                                        </span>
+                                        <span class="org-count">2 roles</span>
+                                    </summary>
+
+                                    <div class="node-content">
+                                        <div class="org-subnode">
+                                            Sponsorships Lead
+                                        </div>
+
+                                        <div class="org-subnode">
+                                            Treasurer
+                                        </div>
+                                    </div>
+                                </details>
+
+
+                                <!-- EXECUTIVE SECRETARY -->
+                                <details class="org-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Administration</span>
+                                            Executive Secretary
+                                        </span>
+                                    </summary>
+
+                                    <div class="node-content">
+                                        <p class="node-description">
+                                            Executive administration and coordination.
+                                        </p>
+                                    </div>
+                                </details>
+
+
+                                <!-- COMMUNITY COORDINATOR -->
+                                <details class="org-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Community</span>
+                                            Community Coordinator
+                                        </span>
+                                    </summary>
+
+                                    <div class="node-content">
+                                        <p class="node-description">
+                                            Community engagement and network development.
+                                        </p>
+                                        <div class="org-subnode">
+                                            University Student Leads
+                                        </div>
+
+                                        <div class="org-subnode">
+                                            University Staff Advisors
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+
+
+                            <!-- INSTITUTIONAL COORDINATION -->
+                            <div class="org-branch">
+
+                                <div class="org-branch-title ic">
+                                    Institutional Coordination (IC)
+                                </div>
+
+                                <!-- COMPANY -->
+                                <details class="org-node ic-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Industry</span>
+                                            Company Coordination
+                                        </span>
+                                    </summary>
+
+                                    <div class="node-content">
+                                        <div class="org-subnode green">
+                                            Partner Sponsors
+                                        </div>
+                                    </div>
+                                </details>
+
+
+                                <!-- UNIVERSITY -->
+                                <details class="org-node ic-node">
+                                    <summary>
+                                        <span>
+                                            <span class="node-label">Academia</span>
+                                            University Coordination
+                                        </span>
+                                    </summary>
+
+                                    <div class="node-content">
+                                        <div class="org-subnode green">
+                                            Staff Advisors
+                                        </div>
+
+                                        <div class="org-subnode green">
+                                            Student Leads
+                                        </div>
+                                    </div>
+                                </details>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Chart Controls -->
+                <div class="org-chart-controls">
+
+                    <button class="btn btn-light border"
+                            id="expandAllBtn"
+                            type="button"
+                            title="Expand all">
+                        <i class="bi bi-arrows-expand"></i>
+                        <span class="d-none d-sm-inline">Expand All</span>
+                    </button>
+
+                    <button class="btn btn-light border"
+                            id="collapseAllBtn"
+                            type="button"
+                            title="Collapse all">
+                        <i class="bi bi-arrows-collapse"></i>
+                        <span class="d-none d-sm-inline">Collapse</span>
+                    </button>
+
+                    <button class="btn btn-light border"
+                            id="zoomOutBtn"
+                            type="button"
+                            title="Zoom out">
+                        <i class="bi bi-dash-lg"></i>
+                    </button>
+
+                    <button class="btn btn-light border"
+                            id="zoomInBtn"
+                            type="button"
+                            title="Zoom in">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+
+                    <button class="btn btn-light border"
+                            id="fitChartBtn"
+                            type="button"
+                            title="Reset zoom">
+                        <i class="bi bi-fullscreen"></i>
+                        <span class="d-none d-sm-inline">Reset</span>
+                    </button>
+
+                </div>
+
+                <div class="org-chart-message" id="noChartResults">
+                    No matching roles or teams found.
+                </div>
+
+            </div>
+
+
+            <!-- Teams Directory View -->
+            <div id="teamsView" class="org-view">
+
+                <div class="row g-3" id="teamDirectory">
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card">
+                            Ground Station Team
+                            <small>Projects Coordinator</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card">
+                            Small Satellite Development Team
+                            <small>Projects Coordinator</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card">
+                            CanSat Team
+                            <small>Projects Coordinator</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card">
+                            Online Event Coordinator
+                            <small>Events Manager</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card">
+                            Local Event Coordinator
+                            <small>Events Manager</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card">
+                            Social Media Manager
+                            <small>Communications Officer</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card">
+                            Graphics Designer
+                            <small>Communications Officer</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card">
+                            Website Maintainer
+                            <small>Communications Officer</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card">
+                            Sponsorships Lead
+                            <small>Finance Officer</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card green">
+                            Partner Sponsors
+                            <small>Institutional Coordination — Company</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card green">
+                            Staff Advisors
+                            <small>Institutional Coordination — University</small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="org-team-card green">
+                            Student Leads
+                            <small>Institutional Coordination — University</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="org-chart-message" id="noTeamResults">
+                    No matching teams found.
+                </div>
+
+            </div>
+
         </div>
-
-        <div class="row g-4">
-
-            <!-- BOARD OF TRUSTEES -->
-            <div class="col-lg-4">
-                <div class="org-section">
-
-                    <div class="org-heading">
-                        Board of Trustees (BOT)
-                    </div>
-
-                    <details class="org-item">
-                        <summary>View Board Structure</summary>
-
-                        <div class="org-content">
-                            <ul>
-                                <li>Chairperson</li>
-                                <li>Co-Chairperson</li>
-                                <li>Secretary</li>
-                                <li>Treasurer</li>
-                                <li>General Counsel</li>
-                            </ul>
-                        </div>
-                    </details>
-
-                </div>
-            </div>
-
-            <!-- EXECUTIVE COUNCIL -->
-            <div class="col-lg-4">
-                <div class="org-section">
-
-                    <div class="org-heading ec">
-                        Executive Council (EC)
-                    </div>
-
-                    <details class="org-item">
-                        <summary>Chair</summary>
-                        <div class="org-content">
-                            <p class="org-note">Executive leadership.</p>
-                        </div>
-                    </details>
-
-                    <details class="org-item">
-                        <summary>Co-Chair</summary>
-                        <div class="org-content">
-                            <p class="org-note">Supports the Chair in executive leadership.</p>
-                        </div>
-                    </details>
-
-                    <!-- PROJECTS -->
-                    <details class="org-item">
-                        <summary>Projects Coordinator</summary>
-                        <div class="org-content">
-
-                            <details class="org-item org-subitem">
-                                <summary>Ground Station Team</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                            <details class="org-item org-subitem">
-                                <summary>Small Satellite Development Team</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                            <details class="org-item org-subitem">
-                                <summary>CanSat Team</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                        </div>
-                    </details>
-
-                    <!-- EVENTS -->
-                    <details class="org-item">
-                        <summary>Events Manager</summary>
-                        <div class="org-content">
-
-                            <details class="org-item org-subitem">
-                                <summary>Online Event Coordinator</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                            <details class="org-item org-subitem">
-                                <summary>Local Event Coordinator</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                        </div>
-                    </details>
-
-                    <!-- COMMUNICATIONS -->
-                    <details class="org-item">
-                        <summary>Communications Officer</summary>
-                        <div class="org-content">
-
-                            <details class="org-item org-subitem">
-                                <summary>Social Media Manager</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                            <details class="org-item org-subitem">
-                                <summary>Graphics Designer</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                            <details class="org-item org-subitem">
-                                <summary>Website Maintainer</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                        </div>
-                    </details>
-
-                    <!-- FINANCE -->
-                    <details class="org-item">
-                        <summary>Finance Officer</summary>
-                        <div class="org-content">
-
-                            <details class="org-item org-subitem">
-                                <summary>Sponsorships Lead</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                            <details class="org-item org-subitem">
-                                <summary>Treasurer</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Team members to be added.</p>
-                                </div>
-                            </details>
-
-                        </div>
-                    </details>
-
-                    <details class="org-item">
-                        <summary>Executive Secretary</summary>
-                        <div class="org-content">
-                            <p class="org-note">Executive secretariat.</p>
-                        </div>
-                    </details>
-
-                    <details class="org-item">
-                        <summary>Community Coordinator</summary>
-                        <div class="org-content">
-                            <p class="org-note">Community coordination and engagement.</p>
-                        </div>
-                    </details>
-
-                </div>
-            </div>
-
-            <!-- INSTITUTIONAL COORDINATION -->
-            <div class="col-lg-4">
-                <div class="org-section">
-
-                    <div class="org-heading ic">
-                        Institutional Coordination (IC)
-                    </div>
-
-                    <details class="org-item">
-                        <summary>Company Coordination</summary>
-                        <div class="org-content">
-
-                            <details class="org-item org-subitem">
-                                <summary>Partner Sponsors</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Partner organisations to be listed.</p>
-                                </div>
-                            </details>
-
-                        </div>
-                    </details>
-
-                    <details class="org-item">
-                        <summary>University Coordination</summary>
-                        <div class="org-content">
-
-                            <details class="org-item org-subitem">
-                                <summary>Staff Advisors</summary>
-                                <div class="org-content">
-                                    <p class="org-note">University staff advisors to be listed.</p>
-                                </div>
-                            </details>
-
-                            <details class="org-item org-subitem">
-                                <summary>Student Leads</summary>
-                                <div class="org-content">
-                                    <p class="org-note">Institutional student leads to be listed.</p>
-                                </div>
-                            </details>
-
-                        </div>
-                    </details>
-
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-<!-- Organisational Structure End -->
+    </section>
 
 
-
+    <!-- Shared Website Footer -->
     <div id="footer"></div>
 
-    <!-- JavaScript -->
+
+    <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -404,8 +1159,209 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="lib/parallax/parallax.min.js"></script>
 
+    <!-- Website Scripts -->
     <script src="js/main.js"></script>
     <script src="js/includes.js"></script>
-</body>
 
+
+    <!-- Organisational Chart Functionality -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const chartView = document.getElementById("chartView");
+            const teamsView = document.getElementById("teamsView");
+
+            const chartViewBtn = document.getElementById("chartViewBtn");
+            const teamsViewBtn = document.getElementById("teamsViewBtn");
+
+            const searchInput = document.getElementById("orgSearch");
+
+            const workspace = document.getElementById("orgWorkspace");
+            const chartInner = document.getElementById("orgChartInner");
+
+            const noChartResults = document.getElementById("noChartResults");
+            const noTeamResults = document.getElementById("noTeamResults");
+
+            let zoom = 1;
+
+
+            // Switch to Chart view
+            chartViewBtn.addEventListener("click", function () {
+
+                chartView.classList.add("active");
+                teamsView.classList.remove("active");
+
+                chartViewBtn.classList.remove("btn-outline-primary");
+                chartViewBtn.classList.add("btn-primary");
+
+                teamsViewBtn.classList.remove("btn-primary");
+                teamsViewBtn.classList.add("btn-outline-primary");
+
+                searchInput.placeholder = "Search a role or team...";
+
+                searchInput.dispatchEvent(new Event("input"));
+
+            });
+
+
+            // Switch to Teams view
+            teamsViewBtn.addEventListener("click", function () {
+
+                teamsView.classList.add("active");
+                chartView.classList.remove("active");
+
+                teamsViewBtn.classList.remove("btn-outline-primary");
+                teamsViewBtn.classList.add("btn-primary");
+
+                chartViewBtn.classList.remove("btn-primary");
+                chartViewBtn.classList.add("btn-outline-primary");
+
+                searchInput.placeholder = "Search a team...";
+
+                searchInput.dispatchEvent(new Event("input"));
+
+            });
+
+
+            // Expand all chart cards
+            document.getElementById("expandAllBtn").addEventListener("click", function () {
+
+                document.querySelectorAll("#orgChartInner details").forEach(function (item) {
+                    item.open = true;
+                });
+
+            });
+
+
+            // Collapse all chart cards
+            document.getElementById("collapseAllBtn").addEventListener("click", function () {
+
+                document.querySelectorAll("#orgChartInner details").forEach(function (item) {
+                    item.open = false;
+                });
+
+            });
+
+
+            // Zoom controls
+            function applyZoom() {
+                chartInner.style.transform = "scale(" + zoom + ")";
+                chartInner.style.marginBottom = (zoom - 1) * 300 + "px";
+            }
+
+
+            document.getElementById("zoomInBtn").addEventListener("click", function () {
+
+                zoom = Math.min(zoom + 0.1, 1.6);
+                applyZoom();
+
+            });
+
+
+            document.getElementById("zoomOutBtn").addEventListener("click", function () {
+
+                zoom = Math.max(zoom - 0.1, 0.5);
+                applyZoom();
+
+            });
+
+
+            document.getElementById("fitChartBtn").addEventListener("click", function () {
+
+                zoom = 1;
+                applyZoom();
+
+                workspace.scrollTo({
+                    left: 0,
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            });
+
+
+            // Search chart roles and teams
+            function searchChart(query) {
+
+                const nodes = Array.from(
+                    document.querySelectorAll("#orgChartInner .org-node")
+                );
+
+                let visibleCount = 0;
+
+                nodes.forEach(function (node) {
+
+                    const matches = node.textContent.toLowerCase().includes(query);
+
+                    node.style.display = matches ? "" : "none";
+
+                    if (matches) {
+                        node.open = query.length > 0;
+                        visibleCount++;
+                    }
+
+                });
+
+                // Show or hide branch headings depending on visible cards
+                document.querySelectorAll("#orgChartInner .org-branch").forEach(function (branch) {
+
+                    const visibleNodes = Array.from(
+                        branch.querySelectorAll(":scope > .org-node")
+                    ).some(function (node) {
+                        return node.style.display !== "none";
+                    });
+
+                    branch.style.display = visibleNodes ? "" : "none";
+
+                });
+
+                noChartResults.style.display = visibleCount ? "none" : "block";
+
+            }
+
+
+            // Search team directory
+            function searchTeams(query) {
+
+                const cards = document.querySelectorAll(
+                    "#teamDirectory .org-team-card"
+                );
+
+                let visibleCount = 0;
+
+                cards.forEach(function (card) {
+
+                    const matches = card.textContent.toLowerCase().includes(query);
+
+                    card.parentElement.style.display = matches ? "" : "none";
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+
+                });
+
+                noTeamResults.style.display = visibleCount ? "none" : "block";
+
+            }
+
+
+            // Search input
+            searchInput.addEventListener("input", function () {
+
+                const query = searchInput.value.toLowerCase().trim();
+
+                if (chartView.classList.contains("active")) {
+                    searchChart(query);
+                } else {
+                    searchTeams(query);
+                }
+
+            });
+
+
+        });
+    </script>
+
+</body>
 </html>
