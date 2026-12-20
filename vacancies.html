@@ -520,6 +520,29 @@
                         </a>
                     </div>
 
+                    <!-- Vacancy 15 -->
+                    <div class="vacancy-item wow fadeInUp" data-wow-delay="0.9s">
+                        <span class="vacancy-category">Volunteer Position</span>
+                        <h4>
+                            <a href="UNISECNG-2027--vacancy-finance-officer.html" target="_blank">
+                                UNISEC Nigeria is looking for a Finance Officer (1 Vacancy)
+                            </a>
+                        </h4>
+                        <p>
+                            UNISEC Nigeria is seeking a volunteer to lead its Finance Team in providing 
+                            financial advice and guidance on various matters related to the organization's operations and activities.
+                        </p>
+                        <div class="vacancy-date">
+                            <i class="far fa-calendar-alt"></i> Vacancy: December 20, 2026
+                        </div>
+                        <div class="application-deadline">
+                            <i class="far fa-calendar-alt"></i> Deadline: January 20, 2026
+                        </div>
+                        <a class="read-more d-inline-block mt-3" href="UNISECNG-2027--vacancy-finance-officer.html" target="_blank">
+                            Read More <i class="fa fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+
 
                     <!-- Pagination -->
                     <nav aria-label="Vacancies pagination" class="mt-5">
@@ -615,135 +638,135 @@
     <script src="js/includes.js"></script>
 
     <script>
-document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function () {
 
-    const vacanciesPerPage = 10;
+            const vacanciesPerPage = 10;
 
-    const vacancyItems = Array.from(
-        document.querySelectorAll(".col-lg-8 .vacancy-item")
-    );
+            const vacancyItems = Array.from(
+                document.querySelectorAll(".col-lg-8 .vacancy-item")
+            );
 
-    const pagination = document.getElementById("vacancyPagination");
-    const pageInfo = document.getElementById("vacancyPageInfo");
+            const pagination = document.getElementById("vacancyPagination");
+            const pageInfo = document.getElementById("vacancyPageInfo");
 
-    let currentPage = 1;
+            let currentPage = 1;
 
-    const totalVacancies = vacancyItems.length;
-    const totalPages = Math.ceil(totalVacancies / vacanciesPerPage);
+            const totalVacancies = vacancyItems.length;
+            const totalPages = Math.ceil(totalVacancies / vacanciesPerPage);
 
 
-    function showPage(page) {
+            function showPage(page) {
 
-        currentPage = Math.max(1, Math.min(page, totalPages));
+                currentPage = Math.max(1, Math.min(page, totalPages));
 
-        // Calculate which vacancies should be displayed
-        const startIndex = (currentPage - 1) * vacanciesPerPage;
-        const endIndex = startIndex + vacanciesPerPage;
+                // Calculate which vacancies should be displayed
+                const startIndex = (currentPage - 1) * vacanciesPerPage;
+                const endIndex = startIndex + vacanciesPerPage;
 
-        vacancyItems.forEach(function (vacancy, index) {
+                vacancyItems.forEach(function (vacancy, index) {
 
-            if (index >= startIndex && index < endIndex) {
-                vacancy.style.display = "";
+                    if (index >= startIndex && index < endIndex) {
+                        vacancy.style.display = "";
+                    } else {
+                        vacancy.style.display = "none";
+                    }
+
+                });
+
+
+                // Update page information
+                const firstVacancy = totalVacancies === 0 ? 0 : startIndex + 1;
+                const lastVacancy = Math.min(endIndex, totalVacancies);
+
+                pageInfo.textContent =
+                    "Showing " + firstVacancy + "–" + lastVacancy +
+                    " of " + totalVacancies + " opportunities";
+
+
+                // Generate pagination buttons
+                pagination.innerHTML = "";
+
+
+                // Previous button
+                const previousItem = document.createElement("li");
+                previousItem.className = "page-item" +
+                    (currentPage === 1 ? " disabled" : "");
+
+                previousItem.innerHTML =
+                    '<a class="page-link" href="#" aria-label="Previous">' +
+                    '<i class="fa fa-angle-left"></i> Previous</a>';
+
+                previousItem.querySelector("a").addEventListener("click", function (event) {
+                    event.preventDefault();
+
+                    if (currentPage > 1) {
+                        showPage(currentPage - 1);
+                    }
+                });
+
+                pagination.appendChild(previousItem);
+
+
+                // Numbered page buttons
+                for (let page = 1; page <= totalPages; page++) {
+
+                    const pageItem = document.createElement("li");
+
+                    pageItem.className = "page-item" +
+                        (page === currentPage ? " active" : "");
+
+                    const pageLink = document.createElement("a");
+
+                    pageLink.className = "page-link";
+                    pageLink.href = "#";
+                    pageLink.textContent = page;
+
+                    if (page === currentPage) {
+                        pageLink.setAttribute("aria-current", "page");
+                    }
+
+                    pageLink.addEventListener("click", function (event) {
+                        event.preventDefault();
+                        showPage(page);
+                    });
+
+                    pageItem.appendChild(pageLink);
+                    pagination.appendChild(pageItem);
+
+                }
+
+
+                // Next button
+                const nextItem = document.createElement("li");
+
+                nextItem.className = "page-item" +
+                    (currentPage === totalPages ? " disabled" : "");
+
+                nextItem.innerHTML =
+                    '<a class="page-link" href="#" aria-label="Next">' +
+                    'Next <i class="fa fa-angle-right ms-1"></i></a>';
+
+                nextItem.querySelector("a").addEventListener("click", function (event) {
+                    event.preventDefault();
+
+                    if (currentPage < totalPages) {
+                        showPage(currentPage + 1);
+                    }
+                });
+
+                pagination.appendChild(nextItem);
+
+            }
+
+
+            // Initialise pagination
+            if (totalVacancies > 0) {
+                showPage(1);
             } else {
-                vacancy.style.display = "none";
+                pageInfo.textContent = "No opportunities available.";
             }
 
         });
-
-
-        // Update page information
-        const firstVacancy = totalVacancies === 0 ? 0 : startIndex + 1;
-        const lastVacancy = Math.min(endIndex, totalVacancies);
-
-        pageInfo.textContent =
-            "Showing " + firstVacancy + "–" + lastVacancy +
-            " of " + totalVacancies + " opportunities";
-
-
-        // Generate pagination buttons
-        pagination.innerHTML = "";
-
-
-        // Previous button
-        const previousItem = document.createElement("li");
-        previousItem.className = "page-item" +
-            (currentPage === 1 ? " disabled" : "");
-
-        previousItem.innerHTML =
-            '<a class="page-link" href="#" aria-label="Previous">' +
-            '<i class="fa fa-angle-left"></i> Previous</a>';
-
-        previousItem.querySelector("a").addEventListener("click", function (event) {
-            event.preventDefault();
-
-            if (currentPage > 1) {
-                showPage(currentPage - 1);
-            }
-        });
-
-        pagination.appendChild(previousItem);
-
-
-        // Numbered page buttons
-        for (let page = 1; page <= totalPages; page++) {
-
-            const pageItem = document.createElement("li");
-
-            pageItem.className = "page-item" +
-                (page === currentPage ? " active" : "");
-
-            const pageLink = document.createElement("a");
-
-            pageLink.className = "page-link";
-            pageLink.href = "#";
-            pageLink.textContent = page;
-
-            if (page === currentPage) {
-                pageLink.setAttribute("aria-current", "page");
-            }
-
-            pageLink.addEventListener("click", function (event) {
-                event.preventDefault();
-                showPage(page);
-            });
-
-            pageItem.appendChild(pageLink);
-            pagination.appendChild(pageItem);
-
-        }
-
-
-        // Next button
-        const nextItem = document.createElement("li");
-
-        nextItem.className = "page-item" +
-            (currentPage === totalPages ? " disabled" : "");
-
-        nextItem.innerHTML =
-            '<a class="page-link" href="#" aria-label="Next">' +
-            'Next <i class="fa fa-angle-right ms-1"></i></a>';
-
-        nextItem.querySelector("a").addEventListener("click", function (event) {
-            event.preventDefault();
-
-            if (currentPage < totalPages) {
-                showPage(currentPage + 1);
-            }
-        });
-
-        pagination.appendChild(nextItem);
-
-    }
-
-
-    // Initialise pagination
-    if (totalVacancies > 0) {
-        showPage(1);
-    } else {
-        pageInfo.textContent = "No opportunities available.";
-    }
-
-});
 </script>
 
 </body>
